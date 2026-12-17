@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Erich portfolio availability and certificate
+[Service]
+Type=oneshot
+DynamicUser=yes
+EnvironmentFile=/etc/erich/monitor.env
+ExecStart=/usr/bin/node /opt/erich/deploy/monitor.mjs
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict

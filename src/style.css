@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@font-face {
+  font-family: Manrope;
+  src: url(assets/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Space;
+  src: url(assets/space-grotesk.woff2) format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 80px;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink font-sans text-slate-50 antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid #80ffcf;
+    outline-offset: 4px;
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  h1,
+  h2,
+  h3,
+  .brand {
+    @apply font-display font-semibold;
+    letter-spacing: -0.05em;
+    line-height: 1.08;
+  }
+  h1 {
+    font-size: clamp(3.2rem, 7.4vw, 6.8rem);
+    margin: 22px 0;
+    letter-spacing: -0.077em;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font-size: clamp(2rem, 3.55vw, 3rem);
+  }
+  h3 {
+    font-size: clamp(1.38rem, 2vw, 1.7rem);
+  }
+  p {
+    @apply text-fog;
+    line-height: 1.75;
+  }
+  a,
+  button {
+    transition:
+      color 0.18s,
+      background 0.18s,
+      border-color 0.18s;
+  }
+  a:hover {
+    color: #80ffcf;
+  }
+  button:disabled {
+    opacity: 0.6;
+  }
+  input,
+  textarea {
+    accent-color: #80ffcf;
+  }
+  form input,
+  textarea {
+    @apply rounded-lg border border-edge w-full bg-ink px-4 py-3;
+  }
+  [aria-invalid="true"] {
+    border-color: #fda4af;
+  }
+  dialog {
+    margin: auto;
+    max-height: 92dvh;
+    width: min(94%, 1200px);
+    background: #101820;
+    border-radius: 16px;
+  }
+  dialog::backdrop {
+    background: #010309e8;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+@layer components {
+  .wrap {
+    width: min(88%, 1190px);
+    margin-inline: auto;
+  }
+  .skip {
+    @apply fixed left-4 bg-mint p-3 text-ink;
+    top: -100px;
+    z-index: 60;
+  }
+  .skip:focus {
+    top: 12px;
+  }
+  header {
+    @apply sticky top-0 z-40 border-b border-white/10 backdrop-blur-xl;
+    background: #090d12a8;
+    transition: background 0.3s;
+  }
+  header > .wrap {
+    height: 82px;
+    transition: height 0.25s;
+  }
+  .scrolled {
+    background: #0b1119e8;
+  }
+  .scrolled > .wrap {
+    height: 68px;
+  }
+  .brand {
+    @apply inline-flex items-center gap-3 text-[26px];
+  }
+  nav {
+    @apply flex gap-9 items-center text-sm font-semibold text-slate-200;
+  }
+  .outlineLink,
+  .textlink,
+  .primary {
+    @apply inline-flex items-center gap-2 text-sm font-bold;
+  }
+  .outlineLink {
+    @apply px-4 py-2 rounded-full border border-slate-600;
+  }
+  .outlineLink svg,
+  .textlink svg,
+  h1 span {
+    @apply text-mint;
+  }
+  .primary {
+    @apply bg-mint text-ink px-6 py-3.5 rounded-full gap-4 hover:bg-emerald-100 hover:text-ink;
+  }
+  .hero {
+    @apply grid items-center relative;
+    grid-template-columns: 52% 48%;
+    padding: 38px 0 48px;
+    isolation: isolate;
+  }
+  .hero p {
+    font-size: clamp(17px, 1.42vw, 21px);
+    max-width: 485px;
+    line-height: 1.65;
+  }
+  .aura {
+    position: absolute;
+    inset: -80px -6% -35px 20%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .aura:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 42% 60% at 63% 46%, #0a534f82, transparent),
+      radial-gradient(ellipse 32% 45% at 72% 55%, #16447e73, transparent);
+    animation: breathe 10s ease-in-out infinite alternate;
+  }
+  .eyebrow {
+    @apply flex gap-3 items-center font-mono text-xs text-mint uppercase;
+    letter-spacing: 0.16em;
+  }
+  .eyebrow:before {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: currentColor;
+  }
+  .sculpture {
+    min-width: 0;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .sculpture:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(#85dad352 0.85px, transparent 1px) center/20px
+      20px;
+    mask-image: radial-gradient(ellipse, #000, transparent 75%);
+  }
+  canvas {
+    width: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  .sculpture canvas {
+    height: clamp(320px, 29vw, 420px);
+  }
+  .studio canvas {
+    touch-action: none;
+  }
+  .control,
+  .chip {
+    @apply border border-edge text-slate-300 rounded-full inline-flex justify-center items-center text-sm font-semibold hover:text-mint hover:border-mint;
+  }
+  .control {
+    @apply shrink-0 w-10 h-10;
+  }
+  .chip {
+    padding: 9px 16px;
+  }
+  .chip[aria-pressed="true"] {
+    background: #15302d;
+    border-color: #37645d;
+    color: #80ffcf;
+  }
+  .blockSection {
+    @apply border-t border-edge py-16;
+  }
+  #projects {
+    padding-top: 38px;
+  }
+  .panel {
+    background: linear-gradient(125deg, #131c26, #0d141b);
+    @apply border border-edge rounded-2xl;
+  }
+  .card:hover,
+  .card:focus-within {
+    border-color: #608880;
+  }
+  .card:focus-within {
+    outline: 2px solid #80ffcf;
+  }
+  .card {
+    overflow: hidden;
+  }
+  .cover {
+    aspect-ratio: 1.52;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .cover img {
+    width: 88%;
+    border-radius: 7px;
+    box-shadow: 0 12px 30px #0006;
+    transition: transform 0.4s;
+  }
+  .card:hover img {
+    transform: scale(1.05);
+  }
+  .aether {
+    background: linear-gradient(140deg, #282731, #895439);
+  }
+  .spectra {
+    background: linear-gradient(140deg, #152535, #286961);
+  }
+  .portfolio {
+    background: linear-gradient(140deg, #282932, #4d4486);
+  }
+  .tags {
+    @apply flex gap-2 flex-wrap;
+  }
+  .tags span {
+    @apply border border-edge rounded-md text-xs px-2 py-1 font-mono text-slate-300;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 8%;
+  }
+  .split h2 {
+    margin: 18px 0 22px;
+  }
+  .range {
+    @apply flex gap-3 items-center w-full text-sm;
+  }
+  .range input {
+    flex: 1;
+    min-width: 45px;
+  }
+}
+@keyframes breathe {
+  from {
+    transform: translate(-3%, -4%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translate(4%, 5%);
+    opacity: 1;
+  }
+}
+@media (max-width: 900px) {
+  .hero,
+  .split {
+    grid-template-columns: 100%;
+    gap: 30px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 13vw, 90px);
+  }
+  .hero {
+    padding-block: 52px 32px;
+  }
+  .aura {
+    inset: 28% -5% 0 -12%;
+  }
+  .sculpture canvas {
+    height: clamp(245px, 72vw, 345px);
+  }
+  .blockSection {
+    padding-block: 42px;
+  }
+  .wrap {
+    width: 90%;
+  }
+}
+@media (max-width: 767px) {
+  header > .wrap {
+    height: 68px;
+  }
+  nav {
+    display: none;
+  }
+  nav.expanded {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+    background: #0d141bf9;
+    border-bottom: 1px solid #334455;
+    padding: 12px 5% 24px;
+  }
+  nav a {
+    padding: 12px;
+  }
+  .chip {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .studio canvas {
+    aspect-ratio: 1.4;
+    object-fit: cover;
+  }
+  .hero .primary {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .card:hover img {
+    transform: none;
+  }
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Erich portfolio
+After=network.target
+[Service]
+Type=simple
+User=portfolio
+Group=portfolio
+WorkingDirectory=/opt/erich
+Environment=NODE_ENV=production
+Environment=DATA_DIR=/var/lib/erich
+Environment=BACKUP_DIR=/mnt/erich-backups
+Environment=KEY_FILE=/etc/erich/inbox.key
+EnvironmentFile=/etc/erich/portfolio.env
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/erich /mnt/erich-backups
+[Install]
+WantedBy=multi-user.target

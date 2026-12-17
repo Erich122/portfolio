@@ -1,0 +1,10 @@
+# Run on the same host as Node. SITE_HOST is a bare DNS name.
+{$SITE_HOST} {
+  request_body {
+    max_size 24000
+  }
+  reverse_proxy 127.0.0.1:4173 {
+    header_up X-Real-IP {remote_host}
+    header_up X-Forwarded-Proto {scheme}
+  }
+}

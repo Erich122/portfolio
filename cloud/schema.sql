@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS messages (
+ id TEXT PRIMARY KEY, created INTEGER NOT NULL, envelope TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS messages_time ON messages(created);
+CREATE TABLE IF NOT EXISTS attempts (
+ slot INTEGER NOT NULL, token TEXT NOT NULL, n INTEGER NOT NULL,
+ PRIMARY KEY (slot,token)
+);
