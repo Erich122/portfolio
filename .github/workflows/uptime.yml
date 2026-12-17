@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   health:
-    if: vars.PUBLIC_ORIGIN != '' && github.event.repository.private == false
+    if: github.repository == 'Erich122/portfolio' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -16,4 +16,4 @@ jobs:
           persist-credentials: false
       - run: node deploy/monitor.mjs
         env:
-          PUBLIC_ORIGIN: ${{ vars.PUBLIC_ORIGIN }}
+          PUBLIC_ORIGIN: https://erich122.github.io/portfolio

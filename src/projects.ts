@@ -47,7 +47,7 @@ export const projects = [
     story:
       "A screenshot shows the layout but leaves the behavior to the imagination. This site pairs original screenshots with browser studies that isolate a single interaction, such as changing the light on a rotating object.",
     approach:
-      "React manages the controls. Canvas draws a tube around a parametric curve and sorts its faces by depth. The chart uses SVG, so its lines stay sharp as the viewport changes. The server validates messages and keeps the inbox outside the public directory.",
+      "React manages the controls. Canvas draws a tube around a parametric curve and sorts its faces by depth. The chart uses SVG, so its lines stay sharp as the viewport changes. On GitHub Pages the contact form prepares an email draft locally.",
     test: "The 3D views can be rotated with arrow keys or a pointer. Animations pause out of view, and visitors who prefer reduced motion can start rotation manually.",
     images: [["study.svg", "Wireframe study for the interactive homepage"]],
   },

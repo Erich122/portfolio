@@ -1,5 +1,9 @@
 # Erich · Graphics & systems
 
+[View the portfolio](https://erich122.github.io/portfolio/) · [Aether](https://github.com/Erich122/Aether) · [Spectra](https://github.com/Erich122/Spectra)
+
+The public version runs on GitHub Pages. Contact details stay in the visitor’s draft until they choose to use their email app. No database or private key is deployed to Pages. The server and cloud examples below are separate deployment options. The gh-pages branch contains only the verified build output and .nojekyll. The scheduled uptime check verifies the public site, required assets and TLS certificate.
+
 This portfolio showcases Aether, Spectra and the website itself. See [the free hosting guide](cloud/README.md) for the Worker and D1 production target. Run the build below to generate the React client and the separate local Node server. Use a patched Node 24 installation or newer.
 
 ## Preview

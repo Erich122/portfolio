@@ -4,6 +4,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { fields, errorFor, limits, type Field } from "./contact";
 import { email } from "./projects";
 import { legalPages } from "./Legal";
+import { pages } from "./hosting";
 const initial = { name: "", email: "", message: "" };
 export function Form() {
   const [values, set] = useState(initial),
@@ -11,6 +12,19 @@ export function Form() {
     [status, change] = useState(""),
     [pending, busy] = useState(false);
   const success = useRef<HTMLHeadingElement>(null);
+  const body =
+    values.message.trim() +
+    "\r\n\r\n" +
+    values.name.trim() +
+    "\r\n" +
+    values.email.trim();
+  const draft =
+    "mailto:" +
+    email +
+    "?" +
+    new URLSearchParams({ subject: "Portfolio inquiry", body })
+      .toString()
+      .replaceAll("+", "%20");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     touch({ name: true, email: true, message: true });
@@ -20,6 +34,11 @@ export function Form() {
       return;
     }
     if (pending) return;
+    if (pages) {
+      change("draft");
+      requestAnimationFrame(() => success.current?.focus());
+      return;
+    }
     if (location.protocol === "file:") {
       change(
         "This offline preview cannot send messages. Use the email link instead.",
@@ -56,6 +75,55 @@ export function Form() {
       busy(false);
     }
   }
+  if (pages && (status === "draft" || status === "copied"))
+    return (
+      <motion.div
+        className="panel p-6 grid gap-5"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
+        <h3 ref={success} tabIndex={-1}>
+          Review your email
+        </h3>
+        <p>To {email}</p>
+        <textarea
+          aria-label="Email draft"
+          readOnly
+          rows={7}
+          value={body}
+          onFocus={(e) => e.target.select()}
+        />
+        <p role="status">
+          {status === "copied" ? "Draft copied. " : ""}Send it in your email
+          app. If the draft is cut short, copy and paste the full text above.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a href={draft} className="primary">
+            Open email app <ArrowUpRight size={16} />
+          </a>
+          <button
+            className="chip"
+            onClick={async (e) => {
+              const box = e.currentTarget
+                .closest(".panel")
+                ?.querySelector("textarea");
+              try {
+                await navigator.clipboard.writeText(body);
+                change("copied");
+              } catch {
+                box?.focus();
+                box?.select();
+              }
+            }}
+          >
+            Copy draft
+          </button>
+          <button className="chip" onClick={() => change("")}>
+            Edit
+          </button>
+        </div>
+      </motion.div>
+    );
   if (status === "sent")
     return (
       <motion.div
@@ -125,17 +193,28 @@ export function Form() {
           </div>
         );
       })}
-      <p className="text-xs">
-        I use your name, email and message to reply. The encrypted inbox is
-        checked hourly to remove messages older than 90 days. Rotating backups
-        may retain them for another week. Please omit sensitive information. For
-        removal requests,
-        <a className="underline" href={"mailto:" + email}>
-          {" "}
-          email me
-        </a>
-        .
-      </p>
+      {pages ? (
+        <p className="text-sm">
+          This prepares a draft on your device. You send it from your email app.
+          You can also write directly to{" "}
+          <a className="underline" href={"mailto:" + email}>
+            {email}
+          </a>
+          .
+        </p>
+      ) : (
+        <p className="text-xs">
+          I use your name, email and message to reply. The encrypted inbox is
+          checked hourly to remove messages older than 90 days. Rotating backups
+          may retain them for another week. Please omit sensitive information.
+          For removal requests,
+          <a className="underline" href={"mailto:" + email}>
+            {" "}
+            email me
+          </a>
+          .
+        </p>
+      )}
       <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-mint">
         {legalPages.map((page) => (
           <a
@@ -160,7 +239,8 @@ export function Form() {
         </p>
       )}
       <button className="primary justify-center" disabled={pending}>
-        {pending ? "Sending…" : "Send message"} <ArrowUpRight size={18} />
+        {pages ? "Prepare email" : pending ? "Sending…" : "Send message"}{" "}
+        <ArrowUpRight size={18} />
       </button>
     </form>
   );

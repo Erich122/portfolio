@@ -377,12 +377,15 @@ function CaseStudy({ p }: { p: Project }) {
       <h3>Checks and tradeoffs</h3>
       <p className="mt-3">{p.test}</p>
       <div className="mt-12 flex justify-between flex-wrap gap-6">
-        {p.id !== "portfolio" && (
-          <a href={github + "/" + p.name} className="primary">
+        {
+          <a
+            href={github + "/" + (p.id === "portfolio" ? "portfolio" : p.name)}
+            className="primary"
+          >
             Source on GitHub
             <ArrowUpRight size={18} />
           </a>
-        )}
+        }
         <a className="textlink" href={"#/projects/" + next.id}>
           Next · {next.name}
           <ArrowRight size={18} />

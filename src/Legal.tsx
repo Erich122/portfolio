@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { email } from "./projects";
+import { pages } from "./hosting";
 
 const mail = <a href={"mailto:" + email}>{email}</a>;
 export const legalPages = [
@@ -18,24 +19,47 @@ export const legalPages = [
       ],
       [
         "Browsing and site security",
-        <>
-          The server receives your IP address and technical request details to
-          deliver pages and protect the contact form. For rate limiting, this
-          site uses a keyed identifier derived from your IP address that changes
-          every minute. Old counters are cleared by an hourly maintenance task.
-          The application does not put message contents or raw IP addresses into
-          its error messages.
-        </>,
+        pages ? (
+          <>
+            GitHub Pages hosts this portfolio. GitHub logs visitor IP addresses
+            for security. See{" "}
+            <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">
+              GitHub’s hosting documentation
+            </a>{" "}
+            for details. I do not receive your IP address through the contact
+            form.
+          </>
+        ) : (
+          <>
+            The server receives your IP address and technical request details to
+            deliver pages and protect the contact form. For rate limiting, this
+            site uses a keyed identifier derived from your IP address that
+            changes every minute. Old counters are cleared by an hourly
+            maintenance task. The application does not put message contents or
+            raw IP addresses into its error messages.
+          </>
+        ),
       ],
       [
         "Contacting me",
-        <>
-          The form asks for your name, email and message and records a
-          submission time. All three fields are required to use the form. You
-          may use a preferred name. Providing this information is voluntary. You
-          can also email me directly. Please leave out passwords, sensitive
-          information and other people’s private details.
-        </>,
+        pages ? (
+          <>
+            The form uses your name, reply address and message to prepare an
+            email draft on your device. The website does not submit these fields
+            to a server. Choosing “Open email app” passes the draft to your mail
+            software. I receive it only if you send it. Contact is voluntary.
+            You can email me directly instead. Please omit sensitive
+            information.
+          </>
+        ) : (
+          <>
+            The form asks for your name, email and message and records a
+            submission time. All three fields are required to use the form. You
+            may use a preferred name. Providing this information is voluntary.
+            You can also email me directly. Please leave out passwords,
+            sensitive information and other people’s private details.
+          </>
+        ),
       ],
       [
         "Why I process this data",
@@ -48,34 +72,62 @@ export const legalPages = [
       ],
       [
         "Storage and retention",
-        <>
-          The site encrypts your name, email and message before storing them. An
-          hourly task removes submissions older than 90 days. Encrypted records
-          may remain in recovery history for up to another seven days. The form
-          does not automatically forward submissions to Gmail. Direct email and
-          replies are separate correspondence. I keep them for as long as needed
-          to handle the conversation and any follow-up or legal obligations.
-        </>,
+        pages ? (
+          <>
+            The public portfolio has no message database. If you send an email,
+            I keep the correspondence for as long as needed to reply, handle
+            follow-up or meet legal obligations. Your email app may store drafts
+            or sent messages according to your settings.
+          </>
+        ) : (
+          <>
+            The site encrypts your name, email and message before storing them.
+            An hourly task removes submissions older than 90 days. Encrypted
+            records may remain in recovery history for up to another seven days.
+            The form does not automatically forward submissions to Gmail. Direct
+            email and replies are separate correspondence. I keep them for as
+            long as needed to handle the conversation and any follow-up or legal
+            obligations.
+          </>
+        ),
       ],
       [
         "Who may receive data",
-        <>
-          I read inquiries. Cloudflare hosts the site and processes network
-          requests and encrypted records. I use Gmail for email correspondence.
-          These services may process data outside the European Economic Area.
-          See the{" "}
-          <a href="https://www.cloudflare.com/privacypolicy/">
-            Cloudflare privacy policy
-          </a>{" "}
-          and
-          <a href="https://policies.google.com/privacy">
-            {" "}
-            Google privacy policy
-          </a>{" "}
-          for details about processing and international transfers. I do not
-          sell visitor information. For questions about these providers or your
-          information, contact me at {mail}.
-        </>,
+        pages ? (
+          <>
+            GitHub hosts the website. I use Gmail to receive and respond to
+            email. These services may process data outside the European Economic
+            Area. See the{" "}
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+              GitHub privacy statement
+            </a>{" "}
+            and{" "}
+            <a href="https://policies.google.com/privacy">
+              Google privacy policy
+            </a>{" "}
+            for information on retention and international transfers. I do not
+            sell visitor data. You can contact me at {mail} about these
+            services.
+          </>
+        ) : (
+          <>
+            I read inquiries. Cloudflare hosts the site and processes network
+            requests and encrypted records. I use Gmail for email
+            correspondence. These services may process data outside the European
+            Economic Area. See the{" "}
+            <a href="https://www.cloudflare.com/privacypolicy/">
+              Cloudflare privacy policy
+            </a>{" "}
+            and
+            <a href="https://policies.google.com/privacy">
+              {" "}
+              Google privacy policy
+            </a>{" "}
+            for details about processing and international transfers. I do not
+            sell visitor information. For questions about these providers or
+            your information, contact me at {mail}.
+          </>
+        ),
       ],
       [
         "Cookies, demos and links",
